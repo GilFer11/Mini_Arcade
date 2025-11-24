@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Arcade Web</title>
+    <!-- Enlace a los estilos CSS -->
+    <link rel="stylesheet" href="css/styles.css"> 
+</head>
+<body>
+
+    <!-- MENÚ PRINCIPAL -->
+    <div id="main-menu">
+        <h1>🎮 Mini Arcade Web</h1>
+        <p class="subtitle">Selecciona un juego para comenzar la diversión</p>
+
+        <div class="game-cards-container">
+            <!-- Tarjeta Snake -->
+            <div class="game-card" onclick="startGame('snake')">
+                <div class="game-icon">🐍</div>
+                <h2>Snake Simple</h2>
+                <p>El clásico juego de la serpiente. Come la manzana, crece y evita chocar contra las paredes o contigo mismo.</p>
+                <button class="btn-play">Jugar Ahora</button>
+            </div>
+
+            <!-- Tarjeta Piedra Papel Tijera -->
+            <div class="game-card" onclick="startGame('rps')">
+                <div class="game-icon">✂️</div>
+                <h2>Piedra, Papel, Tijera</h2>
+                <p>Desafía a la computadora. ¿Podrás predecir su próximo movimiento? ¡Elige sabiamente!</p>
+                <button class="btn-play">Jugar Ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JUEGO 1: SNAKE -->
+    <div id="snake-game" class="game-container">
+        <div class="game-header">
+            <h2>🐍 Snake</h2>
+            <button class="btn-back" onclick="showMenu()">Volver al Menú</button>
+        </div>
+        
+        <div class="instructions">Usa las <strong>Flechas del teclado</strong> o los botones en pantalla para moverte.</div>
+        
+        <div class="score-board">Puntos: <span id="snake-score">0</span></div>
+        <canvas id="snake-canvas" width="300" height="300"></canvas>
+
+        <!-- Controles móviles (llaman a la función changeDirection definida en snake.js) -->
+        <div class="mobile-controls">
+            <div></div>
+            <button class="d-pad-btn" onclick="changeDirection({keyCode: 38})">⬆️</button>
+            <div></div>
+            <button class="d-pad-btn" onclick="changeDirection({keyCode: 37})">⬅️</button>
+            <button class="d-pad-btn" onclick="changeDirection({keyCode: 40})">⬇️</button>
+            <button class="d-pad-btn" onclick="changeDirection({keyCode: 39})">➡️</button>
+        </div>
+    </div>
+
+    <!-- JUEGO 2: PIEDRA PAPEL TIJERA -->
+    <div id="rps-game" class="game-container">
+        <div class="game-header">
+            <h2>✂️ Piedra, Papel o Tijera</h2>
+            <button class="btn-back" onclick="showMenu()">Volver al Menú</button>
+        </div>
+
+        <div class="instructions">Elige tu arma para combatir contra la CPU.</div>
+
+        <div class="rps-arena">
+            <div class="score-rps">
+                Jugador: <span id="rps-user-score">0</span> | CPU: <span id="rps-cpu-score">0</span>
+            </div>
+
+            <div class="match-display">
+                <span id="user-choice">❔</span>
+                <span>vs</span>
+                <span id="cpu-choice">❔</span>
+            </div>
+
+            <div class="rps-result" id="rps-message">
+                ¡Haz tu elección!
+            </div>
+
+            <div class="rps-choices">
+                <button class="rps-btn" onclick="playRPS('piedra')" title="Piedra">🪨</button>
+                <button class="rps-btn" onclick="playRPS('papel')" title="Papel">📄</button>
+                <button class="rps-btn" onclick="playRPS('tijera')" title="Tijera">✂️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de navegación compartida.
+        
+        function showMenu() {
+            document.getElementById('main-menu').style.display = 'flex';
+            document.getElementById('snake-game').style.display = 'none';
+            document.getElementById('rps-game').style.display = 'none';
+            // Llamamos a stopSnake() definida en snake.js para detener el juego si está activo.
+            if (typeof stopSnake === 'function') {
+                stopSnake(); 
+            }
+        }
+
+        function startGame(game) {
+            document.getElementById('main-menu').style.display = 'none';
+            
+            if (game === 'snake') {
+                document.getElementById('snake-game').style.display = 'flex';
+                // Llamamos a initSnake() definida en snake.js
+                if (typeof initSnake === 'function') {
+                    initSnake();
+                }
+            } else if (game === 'rps') {
+                document.getElementById('rps-game').style.display = 'flex';
+                // Llamamos a resetRPSUI() definida en rps.js
+                if (typeof resetRPSUI === 'function') {
+                    resetRPSUI();
+                }
+            }
+        }
+    </script>
+
+    <!-- Enlaces a los scripts de los juegos -->
+    <script src="js/snake.js"></script>
+    <script src="js/rps.js"></script>
+</body>
+</html>

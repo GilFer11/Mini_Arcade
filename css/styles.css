@@ -1,0 +1,238 @@
+/* --- ESTILOS GENERALES (CSS) --- */
+:root {
+    --primary: #6c5ce7;
+    --secondary: #a29bfe;
+    --bg: #2d3436;
+    --text: #dfe6e9;
+    --accent: #00cec9;
+    --danger: #ff7675;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+h1 {
+    color: var(--secondary);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+p.subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #b2bec3;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* --- MENÚ PRINCIPAL --- */
+#main-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+.game-cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.game-card {
+    background: linear-gradient(145deg, #353b48, #2f3640);
+    border-radius: 15px;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    border-color: var(--primary);
+}
+
+.game-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.game-card h2 {
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+.game-card p {
+    font-size: 0.9rem;
+    color: #b2bec3;
+    margin-bottom: 20px;
+}
+
+.btn-play {
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* --- CONTENEDORES DE JUEGO --- */
+.game-container {
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    background: #353b48;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #636e72;
+    padding-bottom: 10px;
+}
+
+.btn-back {
+    background-color: var(--danger);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.instructions {
+    background: rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    text-align: center;
+    width: 100%;
+}
+
+/* --- JUEGO SNAKE --- */
+#snake-canvas {
+    background-color: #000;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 10px rgba(0, 206, 201, 0.2);
+}
+
+.score-board {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+/* Controles móviles para Snake */
+.mobile-controls {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.d-pad-btn {
+    background-color: #636e72;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- JUEGO PIEDRA PAPEL TIJERA --- */
+.rps-arena {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.rps-choices {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.rps-btn {
+    background-color: var(--secondary);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    font-size: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.rps-btn:hover {
+    transform: scale(1.1);
+    background-color: var(--primary);
+}
+
+.rps-result {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    min-height: 60px;
+}
+
+.match-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-size: 3rem;
+    margin: 10px 0;
+}
+
+.score-rps {
+    margin-top: 10px;
+    padding: 5px 15px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 20px;
+}
